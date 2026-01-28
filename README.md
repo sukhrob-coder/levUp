@@ -34,33 +34,34 @@ graph TD
 ```
 Arxitektura tamoyillari:
 
-    Separation of Concerns: Biznes logika (Services/Selectors) va API qatlami (Views/Serializers) bir-biridan qat'iy ajratilgan.
+ Separation of Concerns: Biznes logika (Services/Selectors) va API qatlami (Views/Serializers) bir-biridan qat'iy ajratilgan.
 
-    Fat Model, Thin View: Barcha biznes qoidalari Modellar yoki Servis qatlamlarida joylashgan.
+ Fat Model, Thin View: Barcha biznes qoidalari Modellar yoki Servis qatlamlarida joylashgan.
 
-    Asinxronlik: Og'ir vazifalar (email yuborish, hisobot shakllantirish) HTTP so'rovni bloklamaslik uchun Celery orqali fonga o'tkazilgan.
+ Asinxronlik: Og'ir vazifalar (email yuborish, hisobot shakllantirish) HTTP so'rovni bloklamaslik uchun Celery orqali fonga o'tkazilgan.
 
 ⚡ Performance & Database Optimization
 
 Ushbu loyihada ma'lumotlar bazasi bilan ishlashda ilg'or optimizatsiya usullari qo'llanilgan:
 
-    N+1 Muammosi yechimi:
+ N+1 Muammosi yechimi:
 
-        select_related (JOIN) va prefetch_related (Additional Query) metodlari barcha tegishli joylarda qo'llanilgan.
+   select_related (JOIN) va prefetch_related (Additional Query) metodlari barcha tegishli joylarda qo'llanilgan.
 
-    Indexing Strategy:
+ Indexing Strategy:
 
-        Qidiruv va filtrlash ko'p bo'ladigan ustunlar uchun B-Tree va GIN (matnli qidiruv uchun) indekslar yaratilgan.
+   Qidiruv va filtrlash ko'p bo'ladigan ustunlar uchun B-Tree va GIN (matnli qidiruv uchun) indekslar yaratilgan.
 
-    Advanced Aggregation:
+ Advanced Aggregation:
 
-        Murakkab hisob-kitoblar Python xotirasida emas, DB darajasida Annotate, Aggregate va Window Functions yordamida bajariladi.
+  Murakkab hisob-kitoblar Python xotirasida emas, DB darajasida Annotate, Aggregate va Window Functions yordamida bajariladi.
 
-    Query Analysis:
+  Query Analysis:
 
-        Loyihada django-silk va django-debug-toolbar yordamida sekin so'rovlar doimiy monitoring qilinadi.
+   Loyihada django-silk va django-debug-toolbar yordamida sekin so'rovlar doimiy monitoring qilinadi.
 
 🛠 Texnologik Stack
+
 Kategoriya	Texnologiya	Izoh
 Core	Python 3.11, Django 5.0	Zamonaviy sintaksis va typing
 API	Django REST Framework	Serializers, ViewSets, Routers
@@ -72,31 +73,32 @@ Docs	Drf-Spectacular (Swagger)	OpenAPI 3.0 standarti
 📦 O'rnatish va Ishga tushirish
 
 Loyihani Docker yordamida osongina ishga tushirish mumkin.
+
 1. Repozitoriyni yuklab olish
 Bash
 
-git clone [https://github.com/username/levUp.git](https://github.com/username/levUp.git)
-cd levUp
+```git clone [https://github.com/sukhrob-coder/levUp.git](https://github.com/username/levUp.git)
+cd levUp```
 
 2. Muhit o'zgaruvchilarini sozlash
 
 Namunaviy fayldan .env yarating:
 Bash
 
-cp .env.example .env
+```cp .env.example .env```
 
 3. Docker konteynerlarini ishga tushirish
 Bash
 
-docker-compose up -d --build
+```docker-compose up -d --build```
 
 4. Dastlabki sozlamalar
 
 Migratsiya va superuser yaratish:
 Bash
 
-docker-compose exec web python manage.py migrate
-docker-compose exec web python manage.py createsuperuser
+```docker-compose exec web python manage.py migrate
+docker-compose exec web python manage.py createsuperuser```
 
 📚 API Hujjatlari (Documentation)
 
@@ -112,10 +114,10 @@ Kod ishonchliligini ta'minlash uchun Pytest ishlatilgan.
 Bash
 
 # Testlarni ishga tushirish
-docker-compose exec web pytest
+```docker-compose exec web pytest```
 
 # Coverage hisobotini ko'rish
-docker-compose exec web pytest --cov=.
+```docker-compose exec web pytest --cov=.```
 
 📂 Loyiha Tuzilmasi
 Plaintext
